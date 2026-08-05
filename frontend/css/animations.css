@@ -1,0 +1,131 @@
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes scrollWheel {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------- Loader (terminal boot sequence) ---------- */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  cursor: pointer;
+  transition: opacity 0.5s var(--ease-standard), visibility 0.5s var(--ease-standard);
+}
+
+#loader.loader-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-screen {
+  width: 100%;
+  max-width: 640px;
+}
+
+.boot-log {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: #d4d4dc;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.boot-ok {
+  color: var(--mint);
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+.boot-pending {
+  color: var(--dim-soft);
+}
+
+.boot-blank {
+  height: 0.8em;
+}
+
+.boot-welcome {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.boot-skip-hint {
+  margin-top: 24px;
+  font-size: 0.72rem;
+  color: var(--dim-soft);
+  opacity: 0.7;
+}
+
+.boot-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: #d4d4dc;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+/* ---------- App reveal after loader ---------- */
+
+#app {
+  transition: opacity 0.7s var(--ease-standard);
+}
+
+.app-hidden {
+  opacity: 0;
+}
+
+/* ---------- Scroll reveal ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-content .reveal:nth-child(1) { transition-delay: 0.05s; }
+.hero-content .reveal:nth-child(2) { transition-delay: 0.15s; }
+.hero-content .reveal:nth-child(3) { transition-delay: 0.25s; }
+.hero-content .reveal:nth-child(4) { transition-delay: 0.35s; }
+.hero-content .reveal:nth-child(5) { transition-delay: 0.45s; }
+.hero-content .reveal:nth-child(6) { transition-delay: 0.55s; }
+
+.about-stats .stat-card:nth-child(1) { transition-delay: 0s; }
+.about-stats .stat-card:nth-child(2) { transition-delay: 0.1s; }
+.about-stats .stat-card:nth-child(3) { transition-delay: 0.2s; }
+
+.skills-grid .skills-category:nth-child(1) { transition-delay: 0s; }
+.skills-grid .skills-category:nth-child(2) { transition-delay: 0.15s; }
+.skills-grid .skills-category:nth-child(3) { transition-delay: 0.3s; }
+
+/* ---------- Toasts ---------- */
+
+.toast {
+  animation: toastIn 0.35s var(--ease-out);
+}

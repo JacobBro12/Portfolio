@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb454"/>
+      <stop offset="100%" stop-color="#6ee7c0"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="9" fill="#09090f"/>
+  <path d="M20 5 L33 12.5 V27.5 L20 35 L7 27.5 V12.5 Z" fill="none" stroke="url(#g)" stroke-width="2"/>
+  <text x="20" y="25" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#f2f1ed">JD</text>
+</svg>
