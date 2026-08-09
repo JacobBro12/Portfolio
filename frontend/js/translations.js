@@ -6,6 +6,7 @@ const TRANSLATIONS = {
       skills: "Skills",
       projects: "Projects",
       experience: "Experience",
+      terminal: "Terminal",
       contact: "Contact"
     },
     hero: {
@@ -37,6 +38,15 @@ const TRANSLATIONS = {
       title: "Experience",
       subtitle: "My professional journey so far"
     },
+    terminal: {
+      title: "Try It Yourself",
+      subtitle: "Type a command to explore my portfolio",
+      intro: "Type <span class=\"terminal-highlight\">help</span> to see available commands.",
+      help: "Available commands:",
+      notFound: "command not found:",
+      notFoundHint: "Type <span class=\"terminal-highlight\">help</span> for available commands.",
+      sudo: "Nice try \ud83d\ude04 you don't have root access here \u2014 but here's a cookie \ud83c\udf6a"
+    },
     contact: {
       title: "Get In Touch",
       subtitle: "Let's build something great together",
@@ -47,7 +57,8 @@ const TRANSLATIONS = {
       sending: "Sending...",
       success: "Your message has been sent. I'll get back to you soon!",
       error: "Something went wrong. Please try again in a moment.",
-      offline: "The contact server isn't running right now — see the README to set it up."
+      offline: "Couldn't reach the network right now. Please try again in a moment.",
+      notConfigured: "The contact form isn't connected yet — see the README to set it up."
     },
     footer: {
       text: "Built with passion and lots of coffee.",
@@ -69,6 +80,7 @@ const TRANSLATIONS = {
       skills: "Ko'nikmalar",
       projects: "Loyihalar",
       experience: "Tajriba",
+      terminal: "Terminal",
       contact: "Aloqa"
     },
     hero: {
@@ -100,6 +112,15 @@ const TRANSLATIONS = {
       title: "Ish Tajribasi",
       subtitle: "Mening kasbiy yo'lim"
     },
+    terminal: {
+      title: "O'zingiz Sinab Ko'ring",
+      subtitle: "Portfoliomni o'rganish uchun buyruq yozing",
+      intro: "Mavjud buyruqlarni ko'rish uchun <span class=\"terminal-highlight\">help</span> deb yozing.",
+      help: "Mavjud buyruqlar:",
+      notFound: "buyruq topilmadi:",
+      notFoundHint: "Mavjud buyruqlar uchun <span class=\"terminal-highlight\">help</span> deb yozing.",
+      sudo: "Yaxshi urinish \ud83d\ude04 lekin bu yerda root huquqingiz yo'q \u2014 mana sizga pechenye \ud83c\udf6a"
+    },
     contact: {
       title: "Bog'lanish",
       subtitle: "Keling, birgalikda ajoyib narsa yarataylik",
@@ -110,7 +131,8 @@ const TRANSLATIONS = {
       sending: "Yuborilmoqda...",
       success: "Xabaringiz yuborildi. Tez orada javob beraman!",
       error: "Xatolik yuz berdi. Birozdan so'ng qaytadan urinib ko'ring.",
-      offline: "Aloqa serveri hozir ishlamayapti — sozlash uchun README faylini ko'ring."
+      offline: "Tarmoqqa ulanib bo'lmadi. Birozdan so'ng qaytadan urinib ko'ring.",
+      notConfigured: "Aloqa formasi hali ulanmagan — sozlash uchun README faylini ko'ring."
     },
     footer: {
       text: "Ishtiyoq va ko'plab kofe bilan yaratilgan.",

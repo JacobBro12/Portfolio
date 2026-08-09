@@ -23,6 +23,9 @@ to'liq tushuntirib beradi.
 jacobdev-portfolio/
 ├── frontend/                  ← Sayt (HTML, CSS, JS)
 │   ├── index.html             ← Sahifa strukturasi
+│   ├── 404.html                ← Maxsus "sahifa topilmadi" xatolik sahifasi
+│   ├── sitemap.xml             ← Qidiruv tizimlari uchun
+│   ├── robots.txt              ← Qidiruv tizimlari uchun
 │   ├── css/
 │   │   ├── base.css           ← Ranglar, shriftlar, asosiy sozlamalar
 │   │   ├── style.css          ← Barcha bo'limlarning dizayni
@@ -36,9 +39,11 @@ jacobdev-portfolio/
 │   │   ├── loader.js          ← Yuklanish ekrani logikasi
 │   │   ├── heroScene.js       ← 3D fon animatsiyasi (Three.js)
 │   │   ├── effects.js         ← Kursor, tilt, scroll animatsiyalar
+│   │   ├── terminal.js        ← Interaktiv terminal buyruqlari
 │   │   └── main.js            ← Bosh fayl — hammasini birlashtiradi
 │   └── assets/
-│       └── favicon.svg        ← Sayt ikonkasi
+│       ├── favicon.svg        ← Sayt ikonkasi
+│       └── og-image.png       ← Ijtimoiy tarmoq preview rasmi
 │
 └── backend/                   ← Contact-forma uchun API server
     ├── server.js               ← Serverni ishga tushiruvchi fayl
@@ -69,8 +74,10 @@ foydalaning — bu ba'zi brauzer cheklovlarining oldini oladi.
 
 ### Backend (aloqa formasi uchun)
 
-Backend faqat "Contact" (Bog'lanish) formasi xabarlarni qabul
-qilishi va sizga email yuborishi uchun kerak.
+Aloqa formasi endi standart holatda **Web3Forms** orqali ishlaydi
+(pastdagi "Email yuborishni yoqish" bo'limiga qarang) — bu backend
+shart emas. `backend/` papkasi faqat agar xabarlarni o'zingizning
+serveringizda saqlamoqchi bo'lsangiz kerak bo'ladi:
 
 ```bash
 cd backend
@@ -78,19 +85,13 @@ npm install
 cp .env.example .env
 ```
 
-`.env` faylini oching va o'z ma'lumotlaringizni kiriting (pastdagi
-"Email yuborishni yoqish" bo'limiga qarang). Keyin:
+`.env` faylini to'ldirib, so'ng:
 
 ```bash
 npm run dev
 ```
 
-Server `http://localhost:5000` manzilida ishga tushadi. Frontend
-avtomatik shu manzilga xabar yuboradi (`frontend/js/main.js`
-faylidagi `API_BASE_URL`).
-
-Agar backend ishga tushirilmagan bo'lsa ham, sayt to'liq ishlayveradi
-— faqat "Send Message" tugmasi xabar yubora olmaydi.
+Server `http://localhost:5000` manzilida ishga tushadi.
 
 ---
 
@@ -158,19 +159,47 @@ taqlid qiladi. Uning matnini **`index.html`** faylida, `about-visual`
 qismidagi `<pre class="code-window-body">` ichida topasiz — xohlagan
 buyruq/matn bilan almashtirishingiz mumkin.
 
-### 6. Email yuborishni yoqish (backend)
-`backend/.env` faylida:
+### 6. Email yuborishni yoqish — ENG OSON YO'L (backend shart emas!)
+Aloqa formasi endi to'g'ridan-to'g'ri **Web3Forms** (bepul xizmat)
+orqali ishlaydi — hech qanday backend ishga tushirish shart emas.
 
+1. **web3forms.com** saytiga kiring
+2. Faqat o'z emailingizni kiriting (ro'yxatdan o'tish shart emas) —
+   sizga darhol **Access Key** beriladi
+3. `frontend/js/main.js` faylining birinchi qatorini oching:
+   ```js
+   const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+   ```
+   `YOUR_WEB3FORMS_ACCESS_KEY` o'rniga olgan kalitingizni qo'ying
+4. Saqlang — tamom! Endi forma orqali yuborilgan xabarlar to'g'ridan-
+   to'g'ri Gmailingizga keladi, hech qanday server kerak emas.
+
+### 6-b. Muqobil yo'l — o'z backendingiz orqali
+Agar xabarlarni o'zingizning serveringizda saqlamoqchi bo'lsangiz
+(masalan kelajakda ma'lumotlar bazasiga ulash uchun), tayyor
+`backend/` papkasidan foydalanishingiz ham mumkin — u yerda xuddi
+shunday Gmail orqali yuborish logikasi bor:
+
+```
+cd backend
+npm install
+cp .env.example .env
+```
+
+`.env` faylida:
 ```
 EMAIL_USER=sizning.emailingiz@gmail.com
 EMAIL_PASS=gmail-app-parolingiz
 EMAIL_TO=xabar_kelishi_kerak_bolgan_email
 ```
 
-`EMAIL_PASS` — bu oddiy Gmail parolingiz emas, balki Google
-hisobingizda yaratiladigan maxsus **"App Password"** (16 xonali kod).
-Buni Google Account → Security → 2-Step Verification → App Passwords
-bo'limidan olishingiz mumkin.
+`EMAIL_PASS` — oddiy Gmail parolingiz emas, balki Google
+hisobingizda yaratiladigan maxsus **"App Password"** (16 xonali kod,
+Google Account → Security → 2-Step Verification → App Passwords).
+Shundan so'ng `npm run dev` bilan serverni ishga tushiring va
+`frontend/js/main.js` faylidagi forma yuborish logikasini backend
+API manziliga (`http://localhost:5000/api/contact`) qaytarib
+ulashingiz kerak bo'ladi.
 
 ### 7. Interfeys matnlari (tugmalar, sarlavhalar)
 Agar "Send Message", "About Me" kabi umumiy interfeys matnlarini
@@ -183,13 +212,33 @@ Barcha ranglar **`frontend/css/base.css`** faylining yuqorisida,
 `--rose`, `--void` va h.k.) — shu yerdan butun sayt rangini
 o'zgartirishingiz mumkin.
 
-### 9. Backend manzili (deploy qilganda)
-Agar backendni boshqa domenga joylasangiz, **`frontend/js/main.js`**
-faylining birinchi qatoridagi `API_BASE_URL` ni yangilang:
+### 9. Backend manzili (agar 6-b variantdagi o'z backendingizni ishlatsangiz)
+Web3Forms ishlatilsa, bu qadam kerak emas. Agar o'z backendingizni
+deploy qilsangiz, `frontend/js/main.js` faylidagi forma yuborish
+qismini backendingizning haqiqiy manziliga (masalan
+`https://sizning-api-manzilingiz.com/api/contact`) yo'naltirishingiz
+kerak bo'ladi.
 
-```js
-const API_BASE_URL = 'https://sizning-api-manzilingiz.com/api';
-```
+### 10. SEO — domen manzilini yangilash
+Saytni haqiqiy domenga (masalan Vercel/Netlify) joylagach, quyidagi
+fayllarda uchraydigan **`https://your-domain.com`** matnini o'zingizning
+haqiqiy manzilingizga almashtiring — bu ijtimoiy tarmoqlarda va
+Google qidiruvida to'g'ri ko'rinish uchun kerak:
+- `frontend/index.html` (`<head>` ichidagi Open Graph/Twitter teglari
+  va JSON-LD qismi)
+- `frontend/sitemap.xml`
+- `frontend/robots.txt`
+
+`og-image.png` (ijtimoiy tarmoq preview rasmi) `frontend/assets/`
+papkasida — xohlasangiz o'z dizayningizdagi rasm bilan almashtiring
+(tavsiya etilgan o'lcham: 1200×630).
+
+### 11. Interaktiv terminal buyruqlari
+Terminal bo'limidagi buyruqlar (`help`, `about`, `skills` va h.k.)
+**`frontend/js/terminal.js`** faylidagi `buildCommands()` funksiyasida
+yozilgan. Yangi buyruq qo'shish uchun shu obyektga
+`nomi: () => { printHtml('...'); }` ko'rinishida yangi qator
+qo'shishingiz kifoya.
 
 ---
 
@@ -211,18 +260,20 @@ talab qilinmaydi.
 - Sichqoncha bosilganda kartalarning 3D tilt effekti
 - Scroll qilinganda paydo bo'luvchi animatsiyalar
 - Maxsus kursor effekti (faqat sichqonchali qurilmalarda)
-- Ishlaydigan "Contact" formasi (backend orqali)
+- Ishlaydigan "Contact" formasi (Web3Forms orqali, backend shart emas)
+- **Interaktiv terminal** — tashrif buyuruvchi haqiqiy buyruq yoza oladi (`help`, `about`, `skills`, `projects`, `experience`, `contact`, `social`, `whoami`, `clear`, hatto yashirin `sudo` ham bor)
+- Maxsus, sayt uslubidagi **404 sahifa** (`404.html`)
+- SEO: Open Graph / Twitter Card teglar, `sitemap.xml`, `robots.txt`, structured data (Google uchun)
 
 ## Deploy qilish bo'yicha tavsiya
 
 - **Frontend:** Vercel, Netlify yoki GitHub Pages — `frontend`
-  papkasini shunchaki yuklash kifoya.
-- **Backend:** Render, Railway yoki Fly.io — `backend` papkasini
-  alohida deploy qiling va environment variable'larni (`.env`
-  dagilarni) hosting sozlamalarida kiriting.
-- Deploy qilgach, `API_BASE_URL` (frontend) va `FRONTEND_URL`
-  (backend `.env`) qiymatlarini haqiqiy domenlaringizga yangilashni
-  unutmang.
+  papkasini shunchaki yuklash kifoya. Web3Forms ishlatilsa, boshqa
+  hech narsa deploy qilish shart emas.
+- **Backend (ixtiyoriy, faqat 6-b variant uchun):** Render, Railway
+  yoki Fly.io — `backend` papkasini alohida deploy qiling va
+  environment variable'larni (`.env` dagilarni) hosting
+  sozlamalarida kiriting.
 
 ---
 
@@ -237,5 +288,3 @@ closely enough to follow even without translation. Project images
 currently come from Lorem Picsum (a free placeholder image service)
 so the layout looks complete out of the box; swap the `image` URLs
 in `data.js` for your own screenshots whenever you're ready.
-#   P o r t f o l i o  
- 

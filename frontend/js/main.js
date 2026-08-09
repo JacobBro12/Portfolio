@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:5000/api';
+const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
 
 window.PORTFOLIO_READY = false;
 
@@ -71,14 +71,25 @@ function initContactForm() {
     const lang = getCurrentLang();
     const t = TRANSLATIONS[lang].contact;
 
+    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      showToast(t.notConfigured, 'error');
+      return;
+    }
+
     submitBtn.disabled = true;
     submitText.textContent = t.sending;
 
     try {
-      const response = await fetch(`${API_BASE_URL}/contact`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message })
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: name,
+          email: email,
+          message: message,
+          subject: 'New message from ' + name + ' \u2014 JacobDev Portfolio'
+        })
       });
 
       const data = await response.json();
@@ -87,7 +98,7 @@ function initContactForm() {
         showToast(t.success, 'success');
         form.reset();
       } else {
-        showToast((data.errors && data.errors[0]) || t.error, 'error');
+        showToast(t.error, 'error');
       }
     } catch (err) {
       showToast(t.offline, 'error');
@@ -120,6 +131,7 @@ function init() {
   safeInit(initStatCounters);
   safeInit(initSkillBars);
   safeInit(initHeroScene);
+  safeInit(initTerminal);
   safeInit(initLoader);
 }
 

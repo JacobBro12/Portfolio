@@ -5,6 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JacobDev — Full-Stack Developer</title>
   <meta name="description" content="Jacob — Full-Stack Web Developer building fast, scalable and delightful products with JavaScript, React and Node.js.">
+  <link rel="canonical" href="https://your-domain.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JacobDev">
+  <meta property="og:title" content="JacobDev — Full-Stack Developer">
+  <meta property="og:description" content="Jacob — Full-Stack Web Developer building fast, scalable and delightful products with JavaScript, React and Node.js.">
+  <meta property="og:image" content="https://your-domain.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://your-domain.com/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JacobDev — Full-Stack Developer">
+  <meta name="twitter:description" content="Jacob — Full-Stack Web Developer building fast, scalable and delightful products with JavaScript, React and Node.js.">
+  <meta name="twitter:image" content="https://your-domain.com/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jacob",
+    "alternateName": "JacobDev",
+    "jobTitle": "Full-Stack Web Developer",
+    "url": "https://your-domain.com/",
+    "image": "https://your-domain.com/assets/og-image.png",
+    "sameAs": [
+      "https://github.com/your-username",
+      "https://linkedin.com/in/your-username",
+      "https://instagram.com/your_username"
+    ]
+  }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
@@ -53,6 +85,7 @@
           <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
           <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
           <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="#terminal" data-i18n="nav.terminal">Terminal</a></li>
           <li><a href="#contact" class="nav-cta" data-i18n="nav.contact">Contact</a></li>
         </ul>
 
@@ -199,6 +232,32 @@ status....: <span class="code-str">available</span>
         </div>
       </section>
 
+      <section id="terminal" class="section terminal-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow">$ ./try-it-yourself.sh</span>
+            <h2 class="section-title" data-i18n="terminal.title">Try It Yourself</h2>
+            <p class="section-subtitle" data-i18n="terminal.subtitle">Type a command to explore my portfolio</p>
+          </div>
+
+          <div class="terminal-window reveal">
+            <div class="terminal-header">
+              <span class="dot dot-rose"></span>
+              <span class="dot dot-amber"></span>
+              <span class="dot dot-mint"></span>
+              <span class="terminal-title">jacob@kali: ~/portfolio</span>
+            </div>
+            <div class="terminal-body" id="terminal-body">
+              <p class="terminal-line terminal-muted" data-i18n="terminal.intro">Type <span class="terminal-highlight">help</span> to see available commands.</p>
+            </div>
+            <div class="terminal-input-row">
+              <span class="terminal-prompt">jacob@kali<span class="accent-mint">:~$</span></span>
+              <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command input">
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" class="section contact-section">
         <div class="container contact-grid">
           <div class="contact-copy reveal">
@@ -253,6 +312,7 @@ status....: <span class="code-str">available</span>
   <script src="js/loader.js"></script>
   <script src="js/heroScene.js"></script>
   <script src="js/effects.js"></script>
+  <script src="js/terminal.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
